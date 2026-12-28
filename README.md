@@ -7,12 +7,17 @@ usage, get a phone ping via **ntfy** when the orchestrator finishes a long run,
 and live in the tray with a live run timer, theme presets and project quick
 actions.
 
+> **New here? Follow the [Setup guide](docs/SETUP.md)** — download or build the app, install OpenCode, and set up phone pings, the Android emulator panel and every optional feature, step by step.
+
 ## Architecture
 
 ```
 opencode-hub/
 ├── electron.vite.config.ts      # main / preload / renderer build config
 ├── electron-builder.yml         # Windows installer + portable packaging
+├── docs/
+│   ├── SETUP.md                 # step-by-step setup guide (start here)
+│   └── images/                  # screenshots used by the setup guide
 ├── mockups/                     # static HTML mockup + design tokens/motion notes
 ├── scripts/                     # node-pty patch/rebuild + smoke/diagnostic helpers
 ├── src/
@@ -56,15 +61,23 @@ opencode-hub/
 
 Run `npm run dev` to launch the app in development mode.
 
-## Setup
+## Quick start
 
-```bash
-npm install       # installs deps + rebuilds node-pty for Electron (postinstall)
-npm run dev       # launch the app in dev mode
-```
+1. **Get the app** — download `OpenCode Hub-0.1.0-portable.exe` or the installer from the [latest release](https://github.com/Manbrohman/opencode-hub/releases/latest), or build it from source:
 
-`npm install` runs `electron-rebuild -f -w node-pty` via `postinstall`. If you
-change the Electron version later, re-run `npm run rebuild`.
+   ```bash
+   git clone https://github.com/Manbrohman/opencode-hub.git
+   cd opencode-hub
+   npm install       # installs deps + rebuilds node-pty for Electron (postinstall)
+   npm run dev       # launch the app in dev mode
+   ```
+
+2. **Install OpenCode** (the CLI the Hub drives) — follow <https://opencode.ai/docs/> and sign in to a provider inside `opencode` with `/connect`.
+3. **Launch OpenCode Hub**, click **Select Root** and pick the folder that contains your projects.
+
+Phone pings (ntfy), Go usage meters, the Android emulator panel, themes, prerequisites for building from source and troubleshooting are all covered in the **[full setup guide](docs/SETUP.md)**.
+
+`npm install` runs `scripts/patch-node-pty.js` and `electron-rebuild -f -w node-pty` via `postinstall`. If you change the Electron version later, re-run `npm run rebuild`.
 
 ## Packaging
 
