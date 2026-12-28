@@ -6,6 +6,7 @@ import AgentVisualizer from './components/AgentVisualizer'
 import GoUsageMeters from './components/GoUsageMeters'
 import SettingsMenu, { applyTheme } from './components/SettingsMenu'
 import RunTimer from './components/RunTimer'
+import BrandMark from './components/BrandMark'
 import type { ProjectInfo } from '@shared/types'
 
 export default function App(): React.JSX.Element {
@@ -46,9 +47,7 @@ export default function App(): React.JSX.Element {
           <div className="relative h-full w-[22px] shrink-0 rounded-tr-[14px] bg-lcars-amber">
             <div className="absolute -right-2 bottom-[9px] top-[9px] w-1 rounded-sm bg-lcars-blue opacity-85" />
           </div>
-          <div className="ml-2.5 grid h-6 w-6 place-items-center rounded-md border-[1.5px] border-lcars-amber font-mono text-xs font-semibold text-lcars-amber">
-            ⌘
-          </div>
+          <BrandMark size={24} className="ml-2.5 shrink-0" />
           <div className="text-sm font-semibold tracking-wide text-ink">OpenCode Hub</div>
           <GoUsageMeters />
           <RunTimer />

@@ -5,10 +5,13 @@ import { getActiveRuns, syncActiveRuns } from './agentRuns'
 import { broadcastNotifyState } from './notifications/phoneNotify'
 import { updateAppSettings } from './ipc/settings'
 
-// 32×32 LCARS-style motif (amber elbow + blue/violet/teal bars), generated once
-// and embedded so the tray icon needs no packaging changes.
-const TRAY_ICON_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAW0lEQVR42mNgGAWDBXxdpgzC/+mEsTrgPz3xqANGHTC0HECvcmDUAUPDAdZN3/5TA486YNQBQ9cBo+XAgDugO+bbf1IwTJ/IjmX/kfGoA0YdMCgdwDCgDhixAADLsu0DBpNLzQAAAABJRU5ErkJggg=='
+// Delegation Hub mark, generated from docs/images/logo.svg and embedded so the
+// tray icon needs no packaging changes: 16×16 @1x (bolder small-size variant)
+// and 32×32 @2x (standard mark).
+const TRAY_ICON_16_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB8ElEQVR4nKRSTUhUURT+zn3vOTwnK6kwCiOnKDJaGdmioNq10qBIikBdJSGYkauIQGhRFEUFQdMiqTYSFjhJULlQQQZ/FgoqOk9xJSouxHGc4b17vHfEYZR5gnoeh/fdc+859/vOuQK7NNNv40JzosRi2aqxJ8XN3mf2VK5zwq+AwXwboDLtJLgK22VAwFQu7MvgSLSm+OT49cD6uqco/8epmea/2jVej7++xfarquXirOLA8Z571cQIQ2IRee6Z4Vi0goGXRNir95mxSJCNn9qd9pSIjxJEARPVNn21W9IMVHIDERnqKzzcFRhwGR908vS8B2fWg8ZJabybwK9BIrFfXWvoglkSuJ6ZHVpGd+XCXKcpYA5Nuyh7soTyp0voc1wEDLZDR7/8S3G8SzFy4FFdRkK2xb+fqFS/Nl3g2vN4OtbRFMT5ULrfN4J3Yj+x1RQMkRryPEueO2aKtodBuB6vJTNLsjDgO4XMNApfpFpjoX4pgUunTVwptaBxZKSkLxF+xJvPb5BwoONbNRifjaQrHkz+rn1cFA3q+P9oeeLs6OXwHjKkanjNwT/3W3IyUJNoIEFC2hbellbsy787+V77xbGrhwrIVLepNwk0+kpQA6tXWh0FIwuB5McMs5W8N6rzEQY7glDnK2EnJrBLWwUAAP//4/3JYAAAAAZJREFUAwBwnbWylEtoDAAAAABJRU5ErkJggg=='
+const TRAY_ICON_32_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADtUlEQVR4nNxXa2gUVxQ+506Sxoh5bLak7Q8fGyM0idXqUjWJuNDallYqSBNqklICLY0UVJKWlP5pfpX2h0V/qaCImESJiFHJQxCUiCGBrEZRwXcgxgdo1Dw2u9mZezx3ycRZ3WzGUYj6wcK55557zjfncWdWwDRDwDQjARxiRS25hAiuU3JQJjf5a/EBOACCA3z2D2Um6IFLCJil1gR0PyRT8p2QcFSCRD1QbAZXUHKyGC0HB5j2HnBGQMJRzrs+sWY5LEULOICjHlAo/DswW+87dpCjE85e+0Nn7YxecADHBBSWflHeoAj4T9SXgUO8WffAnK4f5wkddyBRAQF088NtvrWy7nysg8EDngU7u297kI3PVHhykstuXotlt6V8bJEEfSv3iZfHtQOFqPxj34xbMQkIHfZwTVYBoqqNjytUz+p8q83Ifo+XnW03JHp/XtIX0RmAV0caPF2IclPK+t4uq71B4XpEzFMO2euXRLQHIr7HY1qN2WYxRCvycmpLPeYyUDd3OU8AB0AvvABcRlJ0BOqyC01N6bf1nkhwK4iiYkRfxYQXOeiEAxwgmXoary/9vOxURnLoqA5nN2mIE6TvPZYgJcBHrnEV7+lE+3zfFG8bCiWtvRJs8c3Xi+SshPctD8oxLIjKgK5hDde+nVkOM5sOw4XrUMJKduyfkx6s0gTONW0rdo7Awj8HYdFfQxHZBNvMm58xWsXZ7DYIi2YJt3pfdHDZhvnXznKNNabtMeTaV3KGtiv5/hMD8muGLMcJLv6bClnpZiZow8z1N3fY8evsbUgxeCOBE9i+B9CQPaasnnTNp4mKSWSt5Kw0LabtlH7tGlIjaAHd02mdgBeaMGII/pTEG8uwhKfTBuxnQDlE2MBzLE3dB5wJa/DxvV/tBn8pAgoFu4oGq9ty9eExHH1+byikjfx+/OOxFXsLBuAlYJtAbm5xUiLKQ/67aZf7+sPZCPQ938JVkR/LvXfC2d396TeSDDrk8/lsN/eUPeBqqVsuhCh0t573zrzU/52h63k9pw70xrJdvLo0RyPR87XIOrwZF5zjc2cyW3/pdEzA1dpQJRC2mOv37j5q7q/4bU28MydX/9e2UEv/6lkAqs5sq/x/MnsRnx1ttK5DH2asgsZGbTJ7Km7U8kVaYZQOcCPEwRv+TYjYFK2gZigpmXTE8KDaw+boI9QEcRC3Wx8OJlS7U8NH2OkSiXBhwMhohyngFqGfBoyk3RLxE16edae64p55pW/C14G39H/Bu0TgKQAAAP//O2iM6QAAAAZJREFUAwBrvVFZJtTzagAAAABJRU5ErkJggg=='
 
 interface TrayOptions {
   getWindow: () => BrowserWindow | null
@@ -90,7 +93,19 @@ function buildMenu(opts: TrayOptions): Menu {
 export function setupTray(opts: TrayOptions): void {
   if (tray) return
   try {
-    const icon = nativeImage.createFromBuffer(Buffer.from(TRAY_ICON_BASE64, 'base64'))
+    const icon = nativeImage.createEmpty()
+    icon.addRepresentation({
+      scaleFactor: 1,
+      width: 16,
+      height: 16,
+      buffer: Buffer.from(TRAY_ICON_16_BASE64, 'base64')
+    })
+    icon.addRepresentation({
+      scaleFactor: 2,
+      width: 32,
+      height: 32,
+      buffer: Buffer.from(TRAY_ICON_32_BASE64, 'base64')
+    })
     tray = new Tray(icon)
     tray.setToolTip('OpenCode Hub — idle')
     tray.on('click', () => opts.toggleWindow())

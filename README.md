@@ -1,4 +1,8 @@
-# OpenCode Hub
+<p align="center">
+  <img src="docs/images/logo.svg" width="120" height="120" alt="OpenCode Hub logo" />
+</p>
+
+<h1 align="center">OpenCode Hub</h1>
 
 Standalone Windows desktop app (Electron) to manage your project folders, run
 **OpenCode** in an embedded terminal, stream an Android emulator, visualize
@@ -19,8 +23,9 @@ opencode-hub/
 ├── electron-builder.yml         # Windows installer + portable packaging
 ├── docs/
 │   ├── SETUP.md                 # step-by-step setup guide (start here)
-│   └── images/                  # screenshots used by the setup guide
-├── mockups/                     # static HTML mockup + design tokens/motion notes
+│   └── images/                  # logo, screenshots, social preview
+├── mockups/                     # static HTML mockup, logo concepts + design tokens/motion notes
+├── resources/                   # app/installer icon (icon.ico, icon.png, icon.svg master)
 ├── scripts/                     # node-pty patch/rebuild + smoke/diagnostic helpers
 ├── src/
 │   ├── shared/types.ts          # IPC channel names + shared types (main ↔ renderer)

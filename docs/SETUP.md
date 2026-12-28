@@ -262,7 +262,7 @@ Each project card has up to four icon buttons next to the git pill:
 
 **Tray**
 
-- The Hub lives in the system tray with a small LCARS-styled icon.
+- The Hub lives in the system tray with the **Delegation Hub** mark: an amber orchestrator ring surrounded by the five subagent colours.
 - **Left-click** shows/hides the window. **Double-click** shows it. **Right-click** opens a menu: show/hide, active run count, *Start with Windows*, *Keep running in tray when window closes*, *Phone pings* on/off, **Quit OpenCode Hub**.
 - The tooltip shows live status: `OpenCode Hub — orchestrator · 07:42 · my-app` (+ `N more`) or `OpenCode Hub — idle`.
 - **Closing the window hides the Hub to the tray** (default). To really exit, use the tray menu → **Quit OpenCode Hub**, or turn off **"Keep running in the tray when I close the window"** in Settings → STARTUP so the window's ✕ quits.

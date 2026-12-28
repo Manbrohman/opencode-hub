@@ -1,5 +1,6 @@
 import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'node:path'
+import appIcon from '../../resources/icon.png?asset'
 import { registerProjectHandlers } from './ipc/projects'
 import { registerTerminalHandlers } from './ipc/terminal'
 import { registerEventHandlers, stopBridge, startBridge } from './events/agentEvents'
@@ -43,6 +44,7 @@ function createWindow(): void {
     minWidth: 1000,
     minHeight: 600,
     show: false,
+    icon: appIcon,
     autoHideMenuBar: true,
     backgroundColor: '#0b0f14',
     webPreferences: {
