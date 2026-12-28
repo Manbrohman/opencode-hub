@@ -1,0 +1,20 @@
+node_modules/
+out/
+dist/
+*.log
+.DS_Store
+
+# Local-only notes (machine-specific resume notes — never publish)
+NEXT-STEPS.md
+
+# Secrets / local config that must never be committed
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+config.json
+usage-history.json
+.vscode/
+.idea/

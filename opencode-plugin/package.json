@@ -1,0 +1,13 @@
+{
+  "name": "opencode-hub-plugin",
+  "version": "0.1.0",
+  "description": "Starter OpenCode V2 plugin for OpenCode Hub — demonstrates the lifecycle-event extension point.",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

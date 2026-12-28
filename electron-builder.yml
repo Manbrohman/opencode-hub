@@ -1,0 +1,26 @@
+appId: com.opencodehub.app
+productName: OpenCode Hub
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+  - '!src/**'
+  - '!electron.vite.config.ts'
+  - '!tsconfig*.json'
+  - '!*.md'
+asarUnpack:
+  - node_modules/node-pty/**
+  - node_modules/@opencode/**
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
