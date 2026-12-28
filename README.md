@@ -7,6 +7,8 @@ usage, get a phone ping via **ntfy** when the orchestrator finishes a long run,
 and live in the tray with a live run timer, theme presets and project quick
 actions.
 
+![OpenCode Hub — projects sidebar, embedded terminal, live Android emulator panel and agent visualizer](docs/images/hub-overview.png)
+
 > **New here? Follow the [Setup guide](docs/SETUP.md)** — download or build the app, install OpenCode, and set up phone pings, the Android emulator panel and every optional feature, step by step.
 
 ## Architecture

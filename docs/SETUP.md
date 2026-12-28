@@ -4,7 +4,9 @@ This guide walks you through everything needed to get **OpenCode Hub** running o
 
 OpenCode Hub is a companion desktop app for [OpenCode](https://opencode.ai/docs/): it does not replace OpenCode, it gives it a control room — project folders, an embedded terminal, live agent visualisation, emulator streaming, usage meters and phone notifications.
 
-![OpenCode Hub main window](images/main-window.png)
+![OpenCode Hub — projects sidebar, embedded terminal, live Android emulator panel and agent visualizer](images/hub-overview.png)
+
+*Four panes from left to right: project folders, the embedded terminal, the phone-framed Android emulator stream and the live agent panel.*
 
 **Time needed:** about 5 minutes if you download the ready-made app, 20–30 minutes if you build from source.
 
@@ -125,6 +127,8 @@ OpenCode Hub talks to the shared OpenCode background service. You only need to i
 ## 4. First run of the Hub
 
 1. **Launch OpenCode Hub.** On first launch the sidebar points at `C:\Projects` (you can change it in the next step). The **Agents** panel should show a green **connected** chip if OpenCode is installed.
+
+   ![OpenCode Hub with a project open — sidebar, terminal and agents panel](images/main-window.png)
 2. **Pick your projects root.** Click **Select Root** in the sidebar and choose the folder that contains your project folders (for example `C:\Projects`). Every folder inside it appears in **LOCAL FOLDERS**; cache/tool folders such as `__pycache__`, `node_modules`, `venv` and hidden dot-folders are skipped automatically.
 
    ![Sidebar folder cards](images/sidebar-folders.png)
