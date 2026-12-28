@@ -44,8 +44,10 @@ Pick one option.
 
    | File | What it is | Best for |
    |---|---|---|
-   | `OpenCode Hub-0.1.0-portable.exe` | Single portable executable. No installation; each launch unpacks to a temp folder, so the first start takes a few seconds longer. | Trying it out, USB sticks, keeping the machine clean. |
-   | `OpenCode Hub Setup 0.1.0.exe` | Standard installer. Lets you choose the install folder and creates Desktop + Start Menu shortcuts. | Everyday use. |
+   | `OpenCode.Hub-0.1.0-portable.exe` | Single portable executable. No installation; each launch unpacks to a temp folder, so the first start takes a few seconds longer. | Trying it out, USB sticks, keeping the machine clean. |
+   | `OpenCode.Hub.Setup.0.1.0.exe` | Standard installer. Lets you choose the install folder and creates Desktop + Start Menu shortcuts. | Everyday use. |
+
+   (GitHub replaces spaces in asset names with dots, so the files on the release page use the dotted names above.)
 
 3. Run it. The build is **not code-signed**, so Windows SmartScreen will probably show *"Windows protected your PC"*:
    - Click **More info**, then **Run anyway**.

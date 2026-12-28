@@ -63,7 +63,7 @@ Run `npm run dev` to launch the app in development mode.
 
 ## Quick start
 
-1. **Get the app** — download `OpenCode Hub-0.1.0-portable.exe` or the installer from the [latest release](https://github.com/Manbrohman/opencode-hub/releases/latest), or build it from source:
+1. **Get the app** — download `OpenCode.Hub-0.1.0-portable.exe` or the installer from the [latest release](https://github.com/Manbrohman/opencode-hub/releases/latest), or build it from source:
 
    ```bash
    git clone https://github.com/Manbrohman/opencode-hub.git
