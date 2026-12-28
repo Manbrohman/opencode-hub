@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenCode Hub — Logo Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #05070a;
+    --panel: #0a0e14;
+    --elevated: #0f151e;
+    --term: #070b10;
+    --hover: #131b27;
+    --active: #17202d;
+    --line-subtle: #141c27;
+    --line: #1e2938;
+    --line-strong: #2e3d52;
+    --ink: #eef2f7;
+    --ink-2: #9aa7b8;
+    --ink-3: #5d6b7e;
+    --ink-4: #3b4656;
+    --amber: #f5a623;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --teal: #14b8a6;
+    --pink: #ec4899;
+    --green: #22c55e;
+    --font-ui: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+  }
+
+  /* Theme presets for the mock header strips (mirrors src/renderer/src/index.css) */
+  body[data-theme='nebula']  { --t-panel:#0a0e14; --t-elev:#0f151e; --t-line:#1e2938; --t-ink:#eef2f7; --t-ink3:#5d6b7e; --t-accent:#f5a623; --t-blue:#3b82f6; --t-teal:#14b8a6; }
+  body[data-theme='voyager'] { --t-panel:#0b0d1b; --t-elev:#13162a; --t-line:#272c4d; --t-ink:#eef0ff; --t-ink3:#666d96; --t-accent:#a78bfa; --t-blue:#38bdf8; --t-teal:#2dd4bf; }
+  body[data-theme='emerald'] { --t-panel:#08110e; --t-elev:#0e1a16; --t-line:#1e352d; --t-ink:#eef7f2; --t-ink3:#5d7f71; --t-accent:#2dd4bf; --t-blue:#38bdf8; --t-teal:#34d399; }
+  body[data-theme='nova']    { --t-panel:#100a18; --t-elev:#181024; --t-line:#2e2247; --t-ink:#f5eeff; --t-ink3:#73678f; --t-accent:#f472b6; --t-blue:#22d3ee; --t-teal:#2dd4bf; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh; background: var(--void); color: var(--ink);
+    font-family: var(--font-ui); font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; padding: 26px 30px 110px;
+    background-image: linear-gradient(rgba(30,41,56,.10) 1px, transparent 1px);
+    background-size: 100% 32px;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  ::selection { background: rgba(245,166,35,.28); }
+
+  /* ── Page header ─────────────────────────────── */
+  .page-head { margin-bottom: 22px; }
+  .head-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cap { width: 20px; height: 34px; background: var(--amber); border-top-right-radius: 13px; position: relative; flex: none; }
+  .cap::after { content: ''; position: absolute; right: -7px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--blue); opacity: .85; }
+  .eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--ink-2); padding-left: 6px; }
+  .eyebrow b { color: var(--amber); font-weight: 600; }
+  .themepick { margin-left: auto; display: flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px 4px 10px; background: var(--panel); }
+  .themepick .lbl { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; color: var(--ink-3); margin-right: 6px; }
+  .themepick button {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-2);
+    background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 4px 8px; cursor: pointer;
+  }
+  .themepick button:hover { color: var(--ink); background: var(--hover); }
+  .themepick button.on { color: var(--amber); border-color: rgba(245,166,35,.4); background: rgba(245,166,35,.10); }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; margin-bottom: 10px; }
+  h1 span { color: var(--amber); }
+  .lede { max-width: 860px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink-2);
+    border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 5px 9px 5px 6px;
+    font-size: 12px; transition: border-color .15s, color .15s, background .15s;
+  }
+  .toc a:hover { border-color: var(--line-strong); color: var(--ink); background: var(--elevated); }
+  .toc .k { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--amber); width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid rgba(245,166,35,.45); border-radius: 4px; }
+
+  /* ── Cards ─────────────────────────────── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } body { padding: 16px 14px 110px; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column; scroll-margin-top: 16px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover { border-color: var(--line-strong); }
+  .card.selected { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 14px 44px rgba(0,0,0,.5); }
+
+  .card-head { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-bottom: 1px solid var(--line-subtle); }
+  .letter {
+    width: 30px; height: 30px; flex: none; display: grid; place-items: center;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--amber);
+    border: 1.5px solid var(--amber); border-radius: 6px; background: rgba(245,166,35,.07);
+  }
+  .card-head h2 { font-size: 15.5px; font-weight: 600; letter-spacing: .005em; line-height: 1.25; }
+  .card-head .tag { font-size: 12px; color: var(--ink-3); }
+  .pick {
+    margin-left: auto; flex: none; font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+    letter-spacing: .09em; text-transform: uppercase; padding: 7px 11px; border-radius: 6px;
+    border: 1px solid var(--line-strong); background: var(--elevated); color: var(--ink-2); cursor: pointer;
+    transition: all .15s;
+  }
+  .pick:hover { color: var(--ink); border-color: var(--amber); }
+  .card.selected .pick { background: var(--amber); border-color: var(--amber); color: #0a0e14; font-weight: 700; }
+
+  .card-body { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px; padding: 14px 15px 15px; }
+  @media (max-width: 700px) { .card-body { grid-template-columns: 1fr; } }
+
+  .stage {
+    position: relative; min-height: 216px; border: 1px solid var(--line-subtle); border-radius: 8px;
+    background:
+      radial-gradient(110px 110px at 50% 45%, rgba(245,166,35,.11), transparent 72%),
+      radial-gradient(circle, #1b2534 1px, transparent 1.3px) 0 0 / 14px 14px,
+      var(--term);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .stage svg.mark { width: 122px; height: 122px; display: block; filter: drop-shadow(0 6px 18px rgba(0,0,0,.55)); }
+  .stage-note { font-family: var(--font-mono); font-size: 9px; letter-spacing: .16em; color: var(--ink-3); }
+
+  .samples { display: flex; flex-direction: column; gap: 12px; min-width: 0; justify-content: center; }
+  .sample-label { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .15em; color: var(--ink-3); margin-bottom: 5px; }
+
+  /* Mock header strip */
+  .hdr {
+    height: 46px; display: flex; align-items: center; gap: 7px; padding-right: 9px; overflow: hidden;
+    background: var(--t-panel); border: 1px solid var(--t-line); border-radius: 8px;
+  }
+  .hdr-cap { width: 19px; height: 100%; flex: none; background: var(--t-accent); border-top-right-radius: 13px; position: relative; }
+  .hdr-cap::after { content: ''; position: absolute; right: -7px; top: 9px; bottom: 9px; width: 3.5px; border-radius: 2px; background: var(--t-blue); opacity: .85; }
+  .hdr-mark { width: 25px; height: 25px; flex: none; margin-left: 7px; display: block; }
+  .hdr-name { font-size: 13.5px; font-weight: 600; letter-spacing: .015em; color: var(--t-ink); white-space: nowrap; margin-left: 2px; }
+  .hdr-run {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 8.5px; color: var(--t-teal);
+    padding: 3px 7px; border-radius: 5px; background: var(--t-elev); border: 1px solid var(--t-line);
+  }
+  .hdr-run i { width: 5px; height: 5px; border-radius: 50%; background: var(--t-teal); flex: none; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; }
+  .tiles { display: flex; align-items: flex-end; gap: 8px; }
+  .tile { display: grid; place-items: center; flex: none; background: #0f151e; border: 1px solid #263244; border-radius: 22%; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .tile svg { display: block; }
+  .tile.bare { background: transparent; border-color: transparent; box-shadow: none; border-radius: 0; }
+  .sizes { display: flex; align-items: center; gap: 8px; }
+  .on-dark { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; background: #070b10; border: 1px solid var(--line-subtle); }
+  .on-light { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; background: #e7ecf3; }
+  .sizes svg { display: block; }
+
+  .card-foot { border-top: 1px solid var(--line-subtle); padding: 11px 15px 13px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+  .card-foot .lab { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--amber); margin-right: 7px; }
+  .card-foot .lab.warn { color: var(--ink-3); }
+  .card-foot b { color: var(--ink); font-weight: 600; }
+
+  /* ── Secondary sections ─────────────────────────────── */
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 18px; margin-top: 16px; }
+  .panel h3 { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 3px; }
+  .panel .sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 14px; }
+  .panel .sub b { color: var(--ink-2); font-weight: 500; }
+
+  .wm-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .wm { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid var(--line-subtle); border-radius: 8px; background: var(--term); flex: 1 1 250px; min-height: 62px; }
+  .wm .wm-mark { width: 24px; height: 24px; display: block; flex: none; }
+  .wm .plain { font-size: 16px; font-weight: 600; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
+  .wm .split { font-size: 16px; font-weight: 600; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
+  .wm .split em { font-style: normal; color: var(--amber); }
+  .wm .mono { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .13em; color: var(--ink); white-space: nowrap; }
+  .wm .mono em { font-style: normal; color: var(--amber); }
+  .wm .mono .sl { color: var(--ink-4); margin: 0 5px; font-weight: 400; }
+  .wm .wm-cap { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .13em; color: var(--ink-3); margin-left: auto; padding-left: 10px; white-space: nowrap; }
+
+  .cmp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cmp { display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 8px; border: 1px solid var(--line-subtle); border-radius: 8px; background: var(--term); }
+  .cmp .cl { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--amber); width: 12px; text-align: center; }
+  .cmp .tile { width: 30px; height: 30px; }
+  .cmp .on-dark, .cmp .on-light { padding: 4px 6px; border-radius: 6px; }
+  .cmp .on-dark { background: #070b10; }
+  .cmp svg { display: block; }
+
+  .note { margin-top: 16px; display: grid; gap: 8px; }
+  .note p { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+  .note code { font-family: var(--font-mono); font-size: 11.5px; color: var(--amber); background: rgba(245,166,35,.08); border: 1px solid rgba(245,166,35,.2); border-radius: 4px; padding: 1px 5px; }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  /* ── Sticky pick bar ─────────────────────────────── */
+  .pickbar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
+    display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 28px);
+    background: var(--elevated); border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 9px 15px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
+    box-shadow: 0 10px 34px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pickbar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-4); flex: none; }
+  .pickbar.has .dot { background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.7); }
+  .pickbar .k { font-size: 9px; letter-spacing: .15em; color: var(--ink-3); }
+  .pickbar b { color: var(--amber); font-weight: 700; }
+  .pickbar .hint { color: var(--ink-3); font-weight: 400; font-family: var(--font-ui); font-size: 11.5px; }
+  .pickbar.has b + span { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body data-theme="nebula">
+
+<!-- ── SVG mark sprite ─────────────────────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- A · Delegation Hub: amber orchestrator ring + 5 subagent satellites -->
+    <symbol id="mark-a" viewBox="0 0 64 64">
+      <g stroke="#34445c" stroke-width="2.6" stroke-linecap="round">
+        <line x1="32" y1="32" x2="32" y2="10"/>
+        <line x1="32" y1="32" x2="52.9" y2="25.2"/>
+        <line x1="32" y1="32" x2="44.9" y2="49.8"/>
+        <line x1="32" y1="32" x2="19.1" y2="49.8"/>
+        <line x1="32" y1="32" x2="11.1" y2="25.2"/>
+      </g>
+      <circle cx="32" cy="32" r="11" fill="#f5a623"/>
+      <circle cx="32" cy="32" r="4.5" fill="#0a0e14"/>
+      <circle cx="32" cy="10" r="5" fill="#3b82f6"/>
+      <circle cx="52.9" cy="25.2" r="5" fill="#8b5cf6"/>
+      <circle cx="44.9" cy="49.8" r="5" fill="#ec4899"/>
+      <circle cx="19.1" cy="49.8" r="5" fill="#14b8a6"/>
+      <circle cx="11.1" cy="25.2" r="5" fill="#22c55e"/>
+    </symbol>
+
+    <!-- B · LCARS H: amber H, segmented blue/teal right spine -->
+    <symbol id="mark-b" viewBox="0 0 64 64">
+      <rect x="11" y="8" width="12" height="48" rx="6" fill="#f5a623"/>
+      <rect x="41" y="8" width="12" height="14" rx="6" fill="#3b82f6"/>
+      <rect x="41" y="42" width="12" height="14" rx="6" fill="#14b8a6"/>
+      <rect x="17" y="26" width="36" height="12" rx="6" fill="#f5a623"/>
+    </symbol>
+
+    <!-- C · Prompt Tile: amber LCARS-rounded tile, dark prompt -->
+    <symbol id="mark-c" viewBox="0 0 64 64">
+      <path d="M18 6H36A22 22 0 0 1 58 28V46A12 12 0 0 1 46 58H18A12 12 0 0 1 6 46V18A12 12 0 0 1 18 6Z" fill="#f5a623"/>
+      <path d="M21.5 20.5L35.5 31.5L21.5 42.5" fill="none" stroke="#080d14" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="33.5" y="40.5" width="12" height="6.5" rx="3.25" fill="#080d14"/>
+    </symbol>
+
+    <!-- D · Orbit Relay: amber orbit arc, blue/teal inner arcs, amber core -->
+    <symbol id="mark-d" viewBox="0 0 64 64">
+      <path d="M44.5 10.35A25 25 0 0 1 44.5 53.65" fill="none" stroke="#f5a623" stroke-width="6" stroke-linecap="round"/>
+      <path d="M17.9 26.87A15 15 0 0 1 46.1 26.87" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+      <path d="M46.1 37.13A15 15 0 0 1 17.9 37.13" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="6" fill="#f5a623"/>
+    </symbol>
+
+    <!-- E · Agent Ring: 6 agent accents in an aperture around an amber core -->
+    <symbol id="mark-e" viewBox="0 0 64 64">
+      <g fill="none" stroke-width="9">
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#f5a623"/>
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#3b82f6" transform="rotate(60 32 32)"/>
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#8b5cf6" transform="rotate(120 32 32)"/>
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#ec4899" transform="rotate(180 32 32)"/>
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#14b8a6" transform="rotate(240 32 32)"/>
+        <path d="M24.35 13.52A20 20 0 0 1 39.65 13.52" stroke="#22c55e" transform="rotate(300 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="6" fill="#f5a623"/>
+    </symbol>
+
+    <!-- F · Converge: three streams merge into the amber hub node -->
+    <symbol id="mark-f" viewBox="0 0 64 64">
+      <g fill="none" stroke-width="6" stroke-linecap="round">
+        <path d="M11 12H28C37 12 38.5 25 42 30" stroke="#3b82f6"/>
+        <path d="M11 32H45" stroke="#8b5cf6"/>
+        <path d="M11 52H28C37 52 38.5 39 42 34" stroke="#14b8a6"/>
+      </g>
+      <circle cx="47" cy="32" r="10.5" fill="#f5a623"/>
+      <circle cx="47" cy="32" r="4" fill="#0a0e14"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="head-top">
+      <div class="cap"></div>
+      <div class="eyebrow"><b>OPENCODE HUB</b> · BRAND EXPLORATION · 6 DIRECTIONS</div>
+      <div class="themepick" role="group" aria-label="Preview theme for the mock header">
+        <span class="lbl">HEADER THEME</span>
+        <button data-t="nebula" class="on">Nebula</button>
+        <button data-t="voyager">Voyager</button>
+        <button data-t="emerald">Emerald</button>
+        <button data-t="nova">Nova</button>
+      </div>
+    </div>
+    <h1>Pick a logo <span>direction</span></h1>
+    <p class="lede">
+      Six marks built from the app's own vocabulary: the <b>amber LCARS frame</b>, the <b>terminal prompt</b>,
+      the <b>delegation graph</b>, and the six <b>agent accent colours</b>. Each card shows the mark large, at
+      real header scale, as an app-icon tile, and at tray / favicon sizes on dark and light.
+      The mark keeps its fixed brand colours; only the header chrome around it follows the theme picker.
+    </p>
+    <nav class="toc" id="toc" aria-label="Concepts"></nav>
+  </header>
+
+  <main class="grid" id="grid">
+
+    <!-- A ─────────────────────────────────────────────── -->
+    <article class="card" id="c-a" data-key="A" data-name="Delegation Hub" data-mark="mark-a">
+      <div class="card-head">
+        <span class="letter">A</span>
+        <div><h2>Delegation Hub</h2><p class="tag">The agent graph, distilled</p></div>
+        <button class="pick" type="button">Choose A</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-a"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>Literally what the Hub is: one amber <b>orchestrator</b> at the centre delegating to the five subagents, each in its graph colour (explorer, oracle, designer, fixer, observer). Reads “hub” with no explanation.</p>
+        <p><span class="lab warn">Watch</span>Busiest of the set at 16 px — spokes fade, leaving a cluster of seven dots, which still reads but is the most “dashboard” of the six.</p>
+      </div>
+    </article>
+
+    <!-- B ─────────────────────────────────────────────── -->
+    <article class="card" id="c-b" data-key="B" data-name="LCARS H" data-mark="mark-b">
+      <div class="card-head">
+        <span class="letter">B</span>
+        <div><h2>LCARS H</h2><p class="tag">Monogram built from LCARS bars</p></div>
+        <button class="pick" type="button">Choose B</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-b"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>Turns the app’s amber <b>LCARS cap</b> and segmented bars into an actual letterform: an amber H with blue / teal data segments down the right spine. Simple silhouette, still an “H” when the label is gone.</p>
+        <p><span class="lab warn">Watch</span>The colour splits in the right spine are subtle below 24 px — at 16 px it reads as a bold amber H first, which is fine.</p>
+      </div>
+    </article>
+
+    <!-- C ─────────────────────────────────────────────── -->
+    <article class="card" id="c-c" data-key="C" data-name="Prompt Tile" data-mark="mark-c" data-bare="true">
+      <div class="card-head">
+        <span class="letter">C</span>
+        <div><h2>Prompt Tile</h2><p class="tag">One amber tile, one prompt</p></div>
+        <button class="pick" type="button">Choose C</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-c"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>The only option that is <b>already an app icon</b>: a solid amber tile with the LCARS double-rounded top-right corner (straight from the header cap) and a dark <b>&gt;_</b> prompt. Pops on the taskbar, still sharp at 16 px.</p>
+        <p><span class="lab warn">Watch</span>Says “terminal” more than “hub” — pair it with the Hub wordmark, or keep the header cap + blue pill for the system feel.</p>
+      </div>
+    </article>
+
+    <!-- D ─────────────────────────────────────────────── -->
+    <article class="card" id="c-d" data-key="D" data-name="Orbit Relay" data-mark="mark-d">
+      <div class="card-head">
+        <span class="letter">D</span>
+        <div><h2>Orbit Relay</h2><p class="tag">Live telemetry around one core</p></div>
+        <button class="pick" type="button">Choose D</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-d"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>Mission-control without a prompt glyph: the amber orbit arc is the <b>run timer / usage loop</b>, the blue and teal inner arcs are telemetry streams, and the amber core is the orchestrator. Calm, abstract, holds up small.</p>
+        <p><span class="lab warn">Watch</span>Could drift toward a generic “target / radar” icon on its own — it needs the wordmark to claim OpenCode Hub.</p>
+      </div>
+    </article>
+
+    <!-- E ─────────────────────────────────────────────── -->
+    <article class="card" id="c-e" data-key="E" data-name="Agent Ring" data-mark="mark-e">
+      <div class="card-head">
+        <span class="letter">E</span>
+        <div><h2>Agent Ring</h2><p class="tag">Six agents in a loop</p></div>
+        <button class="pick" type="button">Choose E</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-e"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>The six agent accents — <b>orchestrator amber</b> plus the five subagent colours — form an aperture around the amber core. The most colourful and most “swarm / team” of the set.</p>
+        <p><span class="lab warn">Watch</span>No terminal or code cue, and the thin gaps get soft below ~20 px. Strongest if the brand leans on the agent visualizer.</p>
+      </div>
+    </article>
+
+    <!-- F ─────────────────────────────────────────────── -->
+    <article class="card" id="c-f" data-key="F" data-name="Converge" data-mark="mark-f">
+      <div class="card-head">
+        <span class="letter">F</span>
+        <div><h2>Converge</h2><p class="tag">Projects and agents into one hub</p></div>
+        <button class="pick" type="button">Choose F</button>
+      </div>
+      <div class="card-body">
+        <div class="stage">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark-f"/></svg>
+          <span class="stage-note">PRIMARY MARK</span>
+        </div>
+        <div class="samples" data-samples></div>
+      </div>
+      <div class="card-foot">
+        <p><span class="lab">Why it fits</span>Three coloured streams — folders, agents, terminals — funnel into the amber <b>hub node</b>. Simple, directional silhouette that says “everything gathers here”, and the colours carry across from A.</p>
+        <p><span class="lab warn">Watch</span>Shares A’s hub node by design; light on the “code” cue, so the wordmark does more of the work.</p>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Wordmark pairings -->
+  <section class="panel">
+    <h3>Wordmark pairings</h3>
+    <p class="sub">Previewed with the selected mark (defaulting to A) · Space Grotesk 600, the app’s UI face.</p>
+    <div class="wm-list">
+      <div class="wm">
+        <svg class="wm-mark" viewBox="0 0 64 64"><use href="#mark-a"/></svg>
+        <span class="plain">OpenCode Hub</span>
+        <span class="wm-cap">CURRENT HEADER</span>
+      </div>
+      <div class="wm">
+        <svg class="wm-mark" viewBox="0 0 64 64"><use href="#mark-a"/></svg>
+        <span class="split">OpenCode <em>Hub</em></span>
+        <span class="wm-cap">SPLIT COLOUR</span>
+      </div>
+      <div class="wm">
+        <svg class="wm-mark" viewBox="0 0 64 64"><use href="#mark-a"/></svg>
+        <span class="mono">OPENCODE<span class="sl">/</span><em>HUB</em></span>
+        <span class="wm-cap">MONO CAPS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Small-size comparison -->
+  <section class="panel">
+    <h3>All six at small sizes</h3>
+    <p class="sub">App-icon tile (30 px) · tray mark on dark (20 px) · favicon on light (16 px).</p>
+    <div class="cmp-row" id="cmp-row"></div>
+  </section>
+
+  <!-- Next steps / current state -->
+  <section class="panel note">
+    <h3>Picked: A — Delegation Hub</h3>
+    <p><b>Status:</b> shipped. The mark now lives in the header (<code>App.tsx</code> → <code>BrandMark.tsx</code>), the tray icon (<code>src/main/tray.ts</code>), the installer / app icon (<code>resources/icon.ico</code>, <code>resources/icon.png</code>) and the README (<code>docs/images/logo.svg</code>).</p>
+    <p>Source masters: <code>docs/images/logo.svg</code> (mark) and <code>resources/icon.svg</code> (tile). <code>docs/images/social-preview.png</code> and <code>docs/images/github-avatar.png</code> are ready for GitHub’s repo settings.</p>
+  </section>
+</div>
+
+<div class="pickbar" id="pickbar">
+  <span class="dot"></span><span class="k">SELECTED</span> none <span class="hint">· click a card’s “Choose” button, or just tell me the letter</span>
+</div>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const marks = cards.map((c) => ({ key: c.dataset.key, name: c.dataset.name, mark: c.dataset.mark, bare: c.dataset.bare === 'true' }));
+
+  const rawSvg = (m, px) => `<svg style="width:${px}px;height:${px}px" viewBox="0 0 64 64" aria-hidden="true"><use href="#${m.mark}"/></svg>`;
+
+  function samplesFor(m) {
+    const tile = (px) => {
+      const inner = m.bare ? px : Math.round(px * 0.64);
+      return `<span class="tile${m.bare ? ' bare' : ''}" style="width:${px}px;height:${px}px">${rawSvg(m, inner)}</span>`;
+    };
+    return `
+      <div>
+        <div class="sample-label">HEADER LOCKUP · ACTUAL SIZE</div>
+        <div class="hdr">
+          <div class="hdr-cap"></div>
+          <svg class="hdr-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#${m.mark}"/></svg>
+          <span class="hdr-name">OpenCode Hub</span>
+          <span class="hdr-run"><i></i>RUNNING 02:08</span>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="sample-label">APP ICON TILE</div>
+          <div class="tiles">${tile(56)}${tile(36)}${tile(26)}</div>
+        </div>
+        <div>
+          <div class="sample-label">TRAY · FAVICON</div>
+          <div class="sizes">
+            <span class="on-dark">${rawSvg(m, 24)}${rawSvg(m, 16)}</span>
+            <span class="on-light">${rawSvg(m, 24)}${rawSvg(m, 16)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // Fill repeated sample markup + table of contents + small-size comparison
+  cards.forEach((card, i) => {
+    card.querySelector('[data-samples]').innerHTML = samplesFor(marks[i]);
+  });
+
+  document.getElementById('toc').innerHTML = marks
+    .map((m) => `<a href="#c-${m.key.toLowerCase()}"><span class="k">${m.key}</span>${m.name}</a>`)
+    .join('');
+
+  document.getElementById('cmp-row').innerHTML = marks
+    .map((m) => `
+      <div class="cmp" title="${m.key} — ${m.name}">
+        <span class="cl">${m.key}</span>
+        <span class="tile${m.bare ? ' bare' : ''}" style="width:30px;height:30px">${rawSvg(m, m.bare ? 30 : 19)}</span>
+        <span class="on-dark">${rawSvg(m, 20)}</span>
+        <span class="on-light">${rawSvg(m, 16)}</span>
+      </div>`)
+    .join('');
+
+  // Selection
+  const pickbar = document.getElementById('pickbar');
+  function select(card) {
+    cards.forEach((c) => {
+      const on = c === card;
+      c.classList.toggle('selected', on);
+      c.querySelector('.pick').textContent = on ? 'Selected ✓' : 'Choose ' + c.dataset.key;
+    });
+    document.querySelectorAll('.wm-mark use').forEach((u) => u.setAttribute('href', '#' + card.dataset.mark));
+    pickbar.classList.add('has');
+    pickbar.innerHTML =
+      `<span class="dot"></span><span class="k">SELECTED</span> <b>${card.dataset.key}</b> <span>— ${card.dataset.name}</span>` +
+      `<span class="hint">· tell me the letter, or mix (e.g. “C as app icon, A in the header”)</span>`;
+  }
+  cards.forEach((card) => {
+    card.querySelector('.pick').addEventListener('click', (e) => {
+      e.stopPropagation();
+      select(card);
+    });
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      select(card);
+    });
+  });
+
+  // Theme preview for the mock header strips
+  document.querySelectorAll('.themepick button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.body.dataset.theme = btn.dataset.t;
+      document.querySelectorAll('.themepick button').forEach((b) => b.classList.toggle('on', b === btn));
+    });
+  });
+
+  // Deep link: logo.html#c-c opens with that concept pre-selected
+  const fromHash = location.hash ? document.querySelector(location.hash) : null;
+  if (fromHash && fromHash.classList.contains('card')) select(fromHash);
+</script>
+</body>
+</html>

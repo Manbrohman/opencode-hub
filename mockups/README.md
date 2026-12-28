@@ -91,3 +91,20 @@ Both features deliberately reuse the existing palette tokens rather than adding 
 ### Port note for Tailwind
 
 Keep state logic semantic: a card gets `is-active` only for working states (`thinking`, `reading`, `editing`, `running_cmd`). The pulse animation should live on the dot element itself (or a small scoped utility class) rather than Tailwind's default `animate-pulse`, which fades card containers too aggressively.
+
+## Logo concepts (`logo.html`)
+
+Open `logo.html` (same folder, standalone, no build step) to compare six logo directions for the app:
+
+- **A — Delegation Hub:** amber orchestrator ring with the five subagent satellites in their graph colours (explorer blue, oracle violet, designer pink, fixer teal, observer green) connected by spokes.
+- **B — LCARS H:** monogram from LCARS bars — amber H, right spine split into blue / teal segments.
+- **C — Prompt Tile:** solid amber LCARS tile (double-rounded top-right corner, echoing the header cap) with a dark `>_`.
+- **D — Orbit Relay:** amber orbit arc + blue/teal inner arcs around an amber core (telemetry / run timer).
+- **E — Agent Ring:** the six agent accents as a segmented ring around an amber core.
+- **F — Converge:** blue / violet / teal streams merging into the amber hub node.
+
+Each card shows the mark large, a mock 46 px header lockup at actual size, app-icon tiles (56 / 36 / 26 px), tray / favicon sizes (24 / 16 px on dark and light), plus "why it fits / watch" notes. Selecting a card highlights it, updates the wordmark-pairing previews and the bottom bar; `logo.html#c-c` deep-links to a pre-selected concept. The **Header theme** picker (Nebula / Voyager / Emerald / Nova) reskins only the mock header chrome — the marks keep fixed brand colours.
+
+All marks are inline SVG `<symbol>` sprites at the top of the file (`#mark-a` … `#mark-f`, 64×64 viewBox) using the palette tokens above. Wordmark samples use Space Grotesk 600.
+
+**Picked: A — Delegation Hub.** It now ships as the app logo: `docs/images/logo.svg` (mark master), `resources/icon.svg` → `resources/icon.png` + `resources/icon.ico` (16–256 px, bold small-size variant ≤ 32 px), the header `BrandMark.tsx` in `App.tsx`, the tray icon in `src/main/tray.ts` (16 px + 32 px @2x), and `docs/images/social-preview.png` / `github-avatar.png` for GitHub.
